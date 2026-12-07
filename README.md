@@ -47,7 +47,6 @@ import mountainView from "./assets/mountain-view.png";
 <img src={balconyView} alt="Balcony view at Ritu Regency" />
 <img src={mountainView} alt="Mountain scenery around Ritu Regency" />
 
-
 These are examples only. Use actual filenames from the project.
 
 IMPORTANT: Do not use placeholder images when original photographs are available. If a particular section does not have a suitable photograph, create a premium CSS-based visual instead of using random internet photographs.
@@ -704,8 +703,7 @@ Active navigation section indicator.
 Beautiful mobile hamburger menu.
 Mobile menu opens and closes smoothly.
 All navigation links work.
-No separate pages or routes.
-6. PREMIUM ANIMATIONS & MICRO-INTERACTIONS
+No separate pages or routes. 6. PREMIUM ANIMATIONS & MICRO-INTERACTIONS
 
 Add smooth, lightweight animations throughout the website.
 
@@ -755,8 +753,7 @@ Proper form spacing.
 Mobile-friendly Google Map.
 No horizontal overflow.
 Floating call and WhatsApp buttons.
-Optimized image sizes.
-8. SEO & TECHNICAL IMPLEMENTATION
+Optimized image sizes. 8. SEO & TECHNICAL IMPLEMENTATION
 
 Use the existing project framework and architecture.
 
