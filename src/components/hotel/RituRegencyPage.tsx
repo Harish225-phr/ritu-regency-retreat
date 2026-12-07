@@ -684,14 +684,21 @@ function BookingSection() {
 
     if (!result.success) {
       const nextErrors: Partial<Record<keyof EnquiryDetails, string>> = {};
+      const fieldNames: (keyof EnquiryDetails)[] = [
+        "fullName",
+        "mobileNumber",
+        "emailAddress",
+        "checkIn",
+        "checkOut",
+        "adults",
+        "children",
+        "preferredRoom",
+        "additionalMessage",
+      ];
       result.error.issues.forEach((issue) => {
         const key = issue.path[0];
-        if (typeof key === "string" && key in result.data === false) {
-          return;
-        }
-        if (typeof key === "string" && nextErrors[key as keyof EnquiryDetails] === undefined) {
-          nextErrors[key as keyof EnquiryDetails] = issue.message;
-        }
+        const field = typeof key === "string" ? fieldNames.find((name) => name === key) : undefined;
+        if (field && nextErrors[field] === undefined) nextErrors[field] = issue.message;
       });
       setFieldErrors(nextErrors);
       setPreparedEnquiry(null);
