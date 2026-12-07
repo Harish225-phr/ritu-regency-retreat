@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep the public hotel experience on the existing `/` route, with page sections composed from reusable components under `src/components/hotel/`; this preserves the requested single-page navigation while keeping the route focused.
+- Keep booking enquiries in the browser and hand them to the hotel's requested WhatsApp contact; this avoids implying an online reservation or availability confirmation.
+- Keep the supplied hotel photographs as normal local image files imported directly by React; this honors the project's explicit image-handling constraint.

@@ -1,23 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
+import RituRegencyPage from "@/components/hotel/RituRegencyPage";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const hotelStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  name: "Ritu Regency",
+  description:
+    "A hillside mountain hotel in Seobagh, Kullu, with comfortable accommodation, an on-site restaurant, and peaceful valley surroundings.",
+  telephone: ["+91 62304 30627", "+91 62304 30624"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Nagar Road, Seobagh",
+    addressLocality: "Kullu",
+    addressRegion: "Himachal Pradesh",
+    postalCode: "175138",
+    addressCountry: "IN",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 31.992910323535934,
+    longitude: 77.13072881088391,
+  },
+  starRating: {
+    "@type": "Rating",
+    ratingValue: 2,
+  },
+};
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: RituRegencyPage,
+  head: () => ({
+    meta: [
+      { title: "Ritu Regency Kullu | Mountain View Hotel in Seobagh, Himachal Pradesh" },
+      {
+        name: "description",
+        content:
+          "Experience peaceful mountain hospitality at Ritu Regency, Seobagh, Kullu. Explore comfortable rooms, valley views, an on-site restaurant, and convenient access to nearby Himalayan attractions.",
+      },
+      {
+        property: "og:title",
+        content: "Ritu Regency Kullu | Mountain View Hotel in Seobagh, Himachal Pradesh",
+      },
+      {
+        property: "og:description",
+        content:
+          "Experience peaceful mountain hospitality at Ritu Regency, Seobagh, Kullu. Explore comfortable rooms, valley views, an on-site restaurant, and convenient access to nearby Himalayan attractions.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(hotelStructuredData),
+      },
+    ],
+  }),
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
